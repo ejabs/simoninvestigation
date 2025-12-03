@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 12 70% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 12 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 12 70% 45%;
+
+    --radius: 0.5rem;
+
+    /* Custom brand colors */
+    --hero-gradient-start: 0 50% 12%;
+    --hero-gradient-mid: 5 45% 25%;
+    --hero-gradient-end: 12 55% 35%;
+    --coral: 12 70% 55%;
+    --coral-hover: 12 75% 48%;
+    --dark-red: 0 50% 20%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 12 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 12 70% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 12 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--hero-gradient-start)) 0%,
+      hsl(var(--hero-gradient-mid)) 50%,
+      hsl(var(--hero-gradient-end)) 100%
+    );
+  }
+
+  .btn-coral {
+    background-color: hsl(12 70% 55%);
+    color: white;
+      @apply text-xs px-4 py-5 sm:text-sm sm:px-8 sm:py-3 font-semibold tracking-wider uppercase transition-all duration-300;
+  }
+
+  .btn-coral:hover {
+    background-color: hsl(12 75% 48%);
+    @apply scale-105;
+    box-shadow: 0 0 30px hsl(12 70% 55% / 0.5);
+  }
+
+  .btn-coral:active {
+    @apply scale-95;
+  }
+
+  .btn-outline-white {
+    @apply border-2 border-white text-white text-xs px-4 py-2 
+         sm:text-sm sm:px-8 sm:py-4 font-semibold tracking-wider uppercase transition-all duration-300;
+  background-color: transparent;
+  }
+
+  .btn-outline-white:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    @apply scale-105 border-white;
+  }
+
+  .btn-outline-white:active {
+    @apply scale-95;
+  }
+
+  .service-card {
+    @apply bg-card rounded-lg p-8 transition-all duration-300 border border-border/50;
+  }
+
+  .service-card:hover {
+    @apply -translate-y-2 shadow-xl;
+    box-shadow: 0 20px 40px hsl(var(--foreground) / 0.1);
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32 px-6 md:px-12;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--coral)) 0%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+}
