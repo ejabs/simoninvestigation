@@ -13,18 +13,30 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Detect page scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+  }, [isMobileMenuOpen]);
+
+  // Smooth scroll after menu is closed
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
+
+    setTimeout(() => {
+      const el = document.querySelector(href);
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 320); // Matches exit animation duration
   };
 
   return (
@@ -39,33 +51,46 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
         {/* Logo */}
         <motion.a
-          href="#"
+          href="/"
           className="flex items-center gap-2"
           whileHover={{ scale: 1.02 }}
-          transition={{ type: "spring", stiffness: 400 }}
         >
-          <div className={`transition-all duration-500 ${isScrolled ? "scale-90" : "scale-100"}`}>
-            <Globe className={`transition-all duration-300 ${isScrolled ? "w-8 h-8 text-foreground" : "w-10 h-10 text-white"}`} />
-          </div>
-          <div className={`transition-all duration-500 ${isScrolled ? "text-sm" : "text-base"}`}>
-            <span className={`font-display font-bold transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>Simon</span>
-            <span className={`block text-xs leading-tight transition-colors duration-300 ${isScrolled ? "text-muted-foreground" : "text-white/70"}`}>
+          <Globe
+            className={`transition-all duration-300 ${
+              isScrolled ? "w-8 h-8 text-foreground" : "w-10 h-10 text-white"
+            }`}
+          />
+
+          <div className={`${isScrolled ? "text-sm" : "text-base"}`}>
+            <span
+              className={`font-display font-bold ${
+                isScrolled ? "text-foreground" : "text-white"
+              }`}
+            >
+              Simon
+            </span>
+            <span
+              className={`block text-xs ${
+                isScrolled ? "text-muted-foreground" : "text-white/70"
+              }`}
+            >
               Worldwide<br />Investigations
             </span>
           </div>
         </motion.a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => handleNavClick(link.href)}
-              className={`text-sm font-medium transition-colors duration-300 relative group ${
-                isScrolled 
-                  ? "text-muted-foreground hover:text-foreground" 
+              className={`text-sm font-medium relative group ${
+                isScrolled
+                  ? "text-muted-foreground hover:text-foreground"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -75,14 +100,14 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Mobile Menu Toggle */}
-        <motion.button
-          whileTap={{ scale: 0.9 }}
+        {/* Mobile Toggle */}
+        <button
+          aria-label="Toggle Menu"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden p-2 rounded-md bg-primary text-primary-foreground"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </motion.button>
+        </button>
       </div>
 
       {/* Mobile Menu */}
@@ -93,17 +118,17 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-background border-t border-border"
+            className="md:hidden bg-background border-t border-border overflow-hidden"
           >
             <nav className="flex flex-col p-6 gap-4">
-              {navLinks.map((link, index) => (
+              {navLinks.map((link, i) => (
                 <motion.button
                   key={link.href}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: i * 0.08 }}
                   onClick={() => handleNavClick(link.href)}
-                  className="text-left text-lg font-medium text-foreground hover:text-primary transition-colors py-2"
+                  className="text-left text-lg font-medium text-foreground hover:text-primary"
                 >
                   {link.label}
                 </motion.button>
