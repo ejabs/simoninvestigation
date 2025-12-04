@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { SiTelegram } from "react-icons/si";
+
 import { Mail, Phone, MapPin, PhoneCallIcon } from "lucide-react";
 
 export default function Contact() {
@@ -32,7 +34,7 @@ export default function Contact() {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <motion.a
-            href="mailto:Tomm@simoninvestigation.com"
+            href="mailto:Tomsimonninvestigations@gmail.com"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="btn-coral inline-flex items-center gap-3 text-lg"
@@ -53,6 +55,17 @@ export default function Contact() {
   <PhoneCallIcon className="w-5 h-5 text-primary" />
   <a href="tel:+12563947096" className="hover:underline">
     +1 (256) 394 7096
+  </a>
+</div>
+  <div className="flex items-center gap-3">
+  <SiTelegram className="w-5 h-5 text-primary" />
+  <a
+    href="https://t.me/tominvestigations"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hover:underline"
+  >
+    Message on Telegram
   </a>
 </div>
 
